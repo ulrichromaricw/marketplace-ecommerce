@@ -12,7 +12,9 @@ Objectif : le site en ligne le **samedi 19 décembre** avec les 18 fonctionnalit
 | Membre 4 | Marc | Connexion, mon compte, boutiques | [marc.md](marc.md) |
 | Membre 5 | Sarah | Espace vendeur | [sarah.md](sarah.md) |
 
+
 La maquette de toutes les pages : https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/
+
 Ouvre ta fiche chaque matin : elle dit exactement quoi faire ce jour-là, dans l'ordre.
 
 ## Le calendrier

@@ -1,7 +1,9 @@
 # Sarah · Membre 5 · Espace vendeur
 
 **Tes pages** : Créer ma boutique, Tableau de bord vendeur, Formulaire produit. Dans la maquette : [Créer ma boutique](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/CreerBoutique.html), [Tableau de bord](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Vendeur.html), [Formulaire produit](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/ProduitForm.html).
+
 **Tes fichiers** : `creer-boutique.html`, `vendeur.html`, `produit-form.html`, `js/vendeur.js`, `js/produit-form.js`, `css/vendeur.css`.
+
 **Le cycle** en 8 étapes et les règles sont dans [README.md](README.md).
 
 ---
