@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord vendeur · Maquette marketplace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#ECEFEC;color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#0F766E;text-decoration:none}a:hover{color:#0B5A54}
+.glass{background:rgba(255,255,255,.42);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.ph{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);box-sizing:border-box;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#55534E;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:0;cursor:pointer;box-sizing:border-box}
+.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#2A2A2A;color:#fff}
+.btn-line{background:rgba(255,255,255,.55);color:#111;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.btn-line:hover{color:#111;border-color:#111}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);font-size:14px;color:#111;white-space:nowrap;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.field{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.62);font:15px Inter,sans-serif;color:#111}
+.tabbar{display:none}
+@media(max-width:767px){.navlinks,.navsearch{display:none!important}.tabbar{display:flex!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vue">
+<div style="min-height:100vh;position:relative;isolation:isolate">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(42rem 30rem at 8% 0%,rgba(15,118,110,.20),transparent 70%),radial-gradient(36rem 28rem at 96% 22%,rgba(194,140,80,.18),transparent 70%),radial-gradient(46rem 30rem at 40% 100%,rgba(46,58,107,.12),transparent 70%)"></div>
+<header class="glass" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(0,0,0,.06)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:72px;display:flex;align-items:center;gap:32px">
+<a href="index.html" style="font-weight:700;font-size:20px;color:#111;letter-spacing:-.02em">Marketplace</a>
+<nav class="navlinks" style="display:flex;gap:28px;font-size:15px">
+<a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a>
+<a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a>
+<a href="Annonces.html" style="color:#5F5F5A">Annonces</a>
+</nav>
+<div class="navsearch" style="flex:1;max-width:340px;margin-left:auto">
+<input class="field" style="min-height:40px;border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.8)" placeholder="Rechercher un produit, une boutique" aria-label="Rechercher">
+</div>
+<div style="display:flex;gap:4px;margin-left:auto">
+<a href="Compte.html" aria-label="Favoris" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
+<a href="Panier.html" aria-label="Panier, 2 articles" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span style="position:absolute;top:6px;right:4px;min-width:18px;height:18px;border-radius:999px;background:#0F766E;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span></a>
+<a href="Connexion.html" aria-label="Mon compte" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 0">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div><span style="font-size:14px;color:#5F5F5A">Espace vendeur</span><h1 style="margin:4px 0 0;font-size:clamp(36px,4vw,48px);letter-spacing:-.03em">Maison Kaba</h1></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="Boutique.html" class="btn btn-line">Voir ma boutique</a><a href="ProduitForm.html" class="btn btn-dark">Ajouter un produit</a></div>
+</div>
+
+<section aria-label="Portefeuille et chiffres" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding-top:32px">
+<div style="grid-column:1/-1;min-width:0;background:#111;color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:14px;color:#BDBAB2">Mon portefeuille</span>
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div><span style="font-size:13px;color:#BDBAB2">Disponible</span><div style="font-size:34px;font-weight:700;letter-spacing:-.02em">182 000 FCFA</div></div>
+<div><span style="font-size:13px;color:#BDBAB2">Bloqué · 3 commandes non confirmées</span><div style="font-size:34px;font-weight:700;letter-spacing:-.02em;color:#9BD3CB">57 400 FCFA</div></div>
+</div>
+<button style="align-self:flex-start;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#111;font:600 15px Inter,sans-serif;cursor:pointer">Retirer mes gains</button>
+</div>
+<sc-for list="{{chiffres}}" as="k" hint-placeholder-count="2">
+<div style="background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;color:#5F5F5A">{{k.nom}}</span><span style="font-size:30px;font-weight:700;letter-spacing:-.02em">{{k.valeur}}</span><span style="font-size:13px;color:#5F5F5A">{{k.detail}}</span></div>
+</sc-for>
+</section>
+
+<section aria-labelledby="litige" style="margin-top:32px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
+<span style="font-size:12px;font-weight:600;color:#8A1C12;background:#FDECEA;padding:5px 10px;border-radius:999px">Litige à traiter</span>
+<div style="flex:1 1 320px"><strong id="litige">WF-2026-0007 · Colis endommagé</strong><p style="margin:4px 0 0;font-size:14px;color:#5F5F5A;line-height:1.5">« La couture de la robe est déchirée sur le côté. » · 1 photo jointe</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-line">Proposer un arrangement</button><button class="btn btn-dark">Rembourser</button></div>
+</section>
+
+<section aria-labelledby="commandes" style="padding-top:48px">
+<h2 id="commandes" style="margin:0 0 20px;font-size:24px;letter-spacing:-.02em">Commandes reçues</h2>
+<div style="background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:14px;min-width:720px">
+<thead><tr style="text-align:left;color:#5F5F5A"><th style="padding:16px 20px;font-weight:600">Commande</th><th style="padding:16px 12px;font-weight:600">Client</th><th style="padding:16px 12px;font-weight:600">Montant</th><th style="padding:16px 12px;font-weight:600">Statut</th><th style="padding:16px 20px;font-weight:600;text-align:right">Action</th></tr></thead>
+<tbody>
+<tr data-for="commandes" data-as="c" style="border-top:1px solid #F3F1ED"><td style="padding:16px 20px"><strong>{{c.id}}</strong><div style="color:#5F5F5A;font-size:13px">{{c.produit}}</div></td><td style="padding:16px 12px">{{c.client}}</td><td style="padding:16px 12px;font-weight:600">{{c.montant}}</td><td style="padding:16px 12px"><span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#EFEDE8">{{c.statut}}</span></td>
+<td style="padding:12px 20px;text-align:right"><sc-if value="{{c.action}}" hint-placeholder-val="{{true}}"><button onClick="{{c.avancer}}" class="btn btn-line" style="min-height:40px;font-size:14px">{{c.action}}</button></sc-if><sc-if value="{{c.attente}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#5F5F5A">{{c.attente}}</span></sc-if></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="produits" style="padding-top:48px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px">
+<h2 id="produits" style="margin:0;font-size:24px;letter-spacing:-.02em">Mes produits</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:#111;color:#fff;border-color:#111">Tous · 64</span><span class="chip">En rupture · 3</span><span class="chip">Ventes flash · 2</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{produits}}" as="p" hint-placeholder-count="4">
+<div style="position:relative;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+<div class="ph" style="width:56px;height:64px;border-radius:10px;font-size:10px;opacity:{{p.opacite}}">Photo</div>
+<div style="flex:1 1 200px"><strong style="font-size:15px">{{p.nom}}</strong><div style="font-size:13px;color:#5F5F5A">{{p.prix}}</div></div>
+<span style="font-size:13px;color:{{p.stockCouleur}};font-weight:600;min-width:110px">{{p.stock}}</span>
+<button onClick="{{p.menu}}" aria-label="Actions sur le produit" aria-expanded="{{p.ouvertTxt}}" style="width:44px;height:44px;border:0;border-radius:12px;background:#F3F1ED;cursor:pointer;font-size:18px;color:#111">⋯</button>
+<sc-if value="{{p.ouvert}}" hint-placeholder-val="{{false}}">
+<div role="menu" class="glass" style="position:absolute;right:16px;top:60px;z-index:5;border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.12);padding:6px;display:flex;flex-direction:column;min-width:180px">
+<a role="menuitem" href="ProduitForm.html" style="padding:12px 14px;border-radius:10px;color:#111">Modifier</a>
+<button role="menuitem" style="text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;font:15px Inter,sans-serif;color:#111;cursor:pointer">Changer le stock</button>
+<button role="menuitem" style="text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;font:15px Inter,sans-serif;color:#111;cursor:pointer">Désactiver</button>
+<button role="menuitem" style="text-align:left;padding:12px 14px;border:0;background:none;border-radius:10px;font:15px Inter,sans-serif;color:#B42318;cursor:pointer">Supprimer</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+
+<footer style="border-top:1px solid #E7E5E0;margin-top:64px">
+<div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 104px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;font-size:14px;color:#5F5F5A">
+<div><div style="font-weight:700;font-size:18px;color:#111">Marketplace</div><p style="margin:8px 0 0;line-height:1.6">Achetez local, vendez en ligne. Votre argent reste protégé jusqu'à la réception.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Acheter</strong><a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a><a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a><a href="Annonces.html" style="color:#5F5F5A">Annonces</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Vendre</strong><a href="CreerBoutique.html" style="color:#5F5F5A">Créer ma boutique</a><a href="Vendeur.html" style="color:#5F5F5A">Espace vendeur</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Aide</strong><a href="Contact.html" style="color:#5F5F5A">Contact</a><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">MTN Mobile Money</span><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">Orange Money</span></div></div>
+</div>
+</footer>
+
+<nav class="tabbar glass" aria-label="Navigation principale" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:10;height:64px;border-radius:22px;border:1px solid rgba(0,0,0,.06);justify-content:space-around;align-items:center;font-size:11px">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
+<a href="Catalogue.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Catalogue</a>
+<a href="Panier.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Panier</a>
+<a href="Compte.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#0F766E;font-weight:600;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg>Compte</a>
+</nav>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { menu: 'p2', etapes: { a: 0, b: 1, c: 2, d: 3 } };
+  }
+  renderVals() {
+    const { menu, etapes } = this.state;
+    const statuts = ['Payée', 'Confirmée', 'Expédiée', 'Livrée'];
+    const actions = ['Confirmer', 'Marquer expédiée', 'Marquer livrée', ''];
+    const base = [
+      { k: 'a', id: 'WF-2026-0011', produit: 'Robe portefeuille · M', client: 'Aïcha N.', montant: '21 000 FCFA' },
+      { k: 'b', id: 'WF-2026-0010', produit: 'Chemise en lin × 2', client: 'Paul M.', montant: '28 000 FCFA' },
+      { k: 'c', id: 'WF-2026-0009', produit: 'Jupe plissée', client: 'Grâce T.', montant: '9 500 FCFA' },
+      { k: 'd', id: 'WF-2026-0008', produit: 'Ensemble wax', client: 'Brice E.', montant: '24 000 FCFA' }
+    ];
+    const prods = [
+      { id: 'p1', nom: 'Robe portefeuille en wax', prix: '21 000 FCFA', stock: '12 en stock', rupture: false },
+      { id: 'p2', nom: 'Chemise en lin', prix: '14 000 FCFA · flash 11 900', stock: '9 en stock', rupture: false },
+      { id: 'p3', nom: 'Jupe plissée', prix: '9 500 FCFA', stock: 'En rupture', rupture: true },
+      { id: 'p4', nom: 'Kimono léger', prix: '15 000 FCFA', stock: '4 en stock', rupture: false }
+    ];
+    return {
+      chiffres: [
+        { nom: 'Produits actifs', valeur: '61', detail: '3 en rupture de stock' },
+        { nom: 'Valeur du stock', valeur: '1,24 M FCFA', detail: 'au prix de vente' }
+      ],
+      commandes: base.map((c) => { const i = etapes[c.k]; return { ...c, statut: statuts[i], action: actions[i], attente: i === 3 ? 'En attente du client' : '',
+        avancer: () => this.setState({ etapes: { ...etapes, [c.k]: Math.min(3, i + 1) } }) }; }),
+      produits: prods.map((p) => ({ ...p, ouvert: menu === p.id, ouvertTxt: menu === p.id ? 'true' : 'false', opacite: p.rupture ? '.5' : '1',
+        stockCouleur: p.rupture ? '#B42318' : '#5F5F5A', menu: () => this.setState({ menu: menu === p.id ? null : p.id }) }))
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
