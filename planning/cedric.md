@@ -1,7 +1,9 @@
 # Cédric · Membre 3 · Panier et commande
 
 **Tes pages** : Panier, Commande, Confirmation, et en semaine supplémentaire Annonces. Dans la maquette : [Panier](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Panier.html), [Commande](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Commande.html), [Confirmation](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Confirmation.html), [Annonces](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Annonces.html).
+
 **Tes fichiers** : `panier.html`, `commande.html`, `confirmation.html`, `js/panier.js`, `js/commande.js`, `css/panier.css`.
+
 **Le cycle** en 8 étapes et les règles sont dans [README.md](README.md).
 
 ---

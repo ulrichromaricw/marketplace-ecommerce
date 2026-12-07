@@ -1,7 +1,9 @@
 # Marc · Membre 4 · Comptes et boutiques
 
 **Tes pages** : Connexion, Mon compte, Boutiques, Page d'une boutique. Dans la maquette : [Connexion](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Connexion.html), [Mon compte](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Compte.html), [Boutiques](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Boutiques.html), [Page d'une boutique](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Boutique.html).
+
 **Tes fichiers** : `connexion.html`, `compte.html`, `boutiques.html`, `boutique.html`, `js/auth.js`, `js/compte.js`, `js/boutiques.js`, `css/compte.css`.
+
 **Le cycle** en 8 étapes et les règles sont dans [README.md](README.md).
 
 **Important :** Cédric et Sarah ont besoin de ta connexion (F11) pour avancer. Elle doit être fusionnée **jeudi 10 au soir**.

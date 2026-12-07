@@ -1,7 +1,9 @@
 # Anthonix · Membre 2 · Catalogue et fiche produit
 
 **Tes pages** : Catalogue, Fiche produit. Dans la maquette : [Catalogue](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Catalogue.html) et [Fiche produit](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Produit.html).
+
 **Tes fichiers** : `catalogue.html`, `produit.html`, `js/catalogue.js`, `js/produit.js`, `css/catalogue.css`.
+
 **Le cycle** en 8 étapes et les règles sont dans [README.md](README.md).
 
 ---

@@ -1,7 +1,9 @@
 # Romaric · Membre 1 · Orchestrateur
 
 **Tes pages** : Accueil, Contact. Dans la maquette : [Accueil](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/index.html), [Contact](https://ulrichromaricw.github.io/marketplace-ecommerce/maquette/Contact.html).
+
 **Tes fichiers** : `index.html`, `contact.html`, `css/style.css`, `css/responsive.css`, `js/main.js`, `js/storage.js`, `data/`, `CONTRAT.md`, `bd/`.
+
 **Chaque jour** : relire et fusionner les pull requests le matin, lire les deux lignes de chacun à 21 h.
 
 ---
