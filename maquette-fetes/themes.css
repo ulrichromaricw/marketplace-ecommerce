@@ -1,0 +1,195 @@
+/* Thèmes des fêtes.
+   Un thème ne change que des couleurs (variables) et ajoute une seule décoration.
+   Le verre, la mise en page, la police et les espaces ne changent jamais. */
+
+:root {
+  --fond: #ECEFEC;
+  --accent: #0F766E;
+  --accent-hover: #0B5A54;
+  --accent-soft: #E6F2F0;
+  --halo-1: rgba(15,118,110,.20);
+  --halo-2: rgba(194,140,80,.18);
+  --halo-3: rgba(46,58,107,.12);
+}
+
+/* Recalculé sur chaque élément qui porte un thème */
+:root, [data-theme] {
+  --halo: radial-gradient(42rem 30rem at 8% 0%, var(--halo-1), transparent 70%),
+          radial-gradient(36rem 28rem at 96% 22%, var(--halo-2), transparent 70%),
+          radial-gradient(46rem 30rem at 40% 100%, var(--halo-3), transparent 70%);
+}
+
+[data-theme="noel"] {
+  --fond: #EEF0EC;
+  --accent: #B42318;
+  --accent-hover: #912018;
+  --accent-soft: #FBEAE8;
+  --halo-1: rgba(180,35,24,.16);
+  --halo-2: rgba(15,118,110,.18);
+  --halo-3: rgba(202,138,4,.10);
+}
+
+[data-theme="nouvel-an"] {
+  --fond: #EEEDE9;
+  --accent: #A16207;
+  --accent-hover: #854D0E;
+  --accent-soft: #FBF3DC;
+  --halo-1: rgba(202,138,4,.24);
+  --halo-2: rgba(17,17,17,.08);
+  --halo-3: rgba(161,98,7,.14);
+}
+
+[data-theme="jeunesse"] {
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-soft: #E7F5EC;
+  --halo-1: rgba(21,128,61,.18);
+  --halo-2: rgba(234,179,8,.18);
+  --halo-3: rgba(14,116,144,.10);
+}
+
+[data-theme="saint-valentin"] {
+  --fond: #F0EDEE;
+  --accent: #BE185D;
+  --accent-hover: #9D174D;
+  --accent-soft: #FCE7F3;
+  --halo-1: rgba(190,24,93,.14);
+  --halo-2: rgba(244,114,182,.16);
+  --halo-3: rgba(46,58,107,.08);
+}
+
+[data-theme="fete-nationale"] {
+  --accent: #007A3D;
+  --accent-hover: #006131;
+  --accent-soft: #E5F3EA;
+  --halo-1: rgba(0,122,61,.18);
+  --halo-2: rgba(252,209,22,.20);
+  --halo-3: rgba(206,17,38,.10);
+}
+
+[data-theme="aid"] {
+  --accent: #047857;
+  --accent-hover: #065F46;
+  --accent-soft: #E6F4EE;
+  --halo-1: rgba(4,120,87,.16);
+  --halo-2: rgba(202,138,4,.18);
+  --halo-3: rgba(30,58,95,.10);
+}
+
+[data-theme="rentree"] {
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: #E8EEFC;
+  --halo-1: rgba(29,78,216,.14);
+  --halo-2: rgba(234,179,8,.16);
+  --halo-3: rgba(15,118,110,.10);
+}
+
+/* Bandeau de la fête, en haut de la page */
+.fete-bandeau {
+  display: none;
+  position: relative;
+  z-index: 11;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,.85);
+  font: 500 14px Inter, system-ui, sans-serif;
+  color: #111;
+}
+.fete-bandeau.actif { display: block; }
+.fete-bandeau-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px clamp(16px,4vw,40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  text-align: center;
+}
+.fete-bandeau strong { color: var(--accent); font-weight: 700; }
+.fete-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+
+/* Décoration : une seule couche, légère, qui ne bloque jamais les clics */
+.fete-deco {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Sélecteur de thème (pour la démo de la maquette) */
+.fete-choix {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  font: 500 14px Inter, system-ui, sans-serif;
+}
+@media (max-width: 767px) { .fete-choix { bottom: 88px; } }
+.fete-choix button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.7);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 8px 24px rgba(17,17,17,.10);
+  color: #111;
+  font: inherit;
+  cursor: pointer;
+}
+.fete-pastille {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.fete-liste {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: 260px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,.85);
+  background: rgba(255,255,255,.82);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  box-shadow: 0 16px 40px rgba(17,17,17,.14);
+}
+.fete-liste[hidden] { display: none; }
+.fete-liste button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 12px;
+  padding: 0 12px;
+  text-align: left;
+}
+.fete-liste button:hover,
+.fete-liste button[aria-checked="true"] { background: rgba(17,17,17,.06); }
+.fete-liste small { color: #5F5F5A; margin-left: auto; font-size: 12px; }

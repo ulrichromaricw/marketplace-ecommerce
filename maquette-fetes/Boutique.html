@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page d'une boutique · Maquette marketplace (thèmes fêtes)</title>
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:var(--fond);color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+.glass{background:rgba(255,255,255,.42);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.ph{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);box-sizing:border-box;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#55534E;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:0;cursor:pointer;box-sizing:border-box}
+.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#2A2A2A;color:#fff}
+.btn-line{background:rgba(255,255,255,.55);color:#111;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.btn-line:hover{color:#111;border-color:#111}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);font-size:14px;color:#111;white-space:nowrap;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.field{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.62);font:15px Inter,sans-serif;color:#111}
+.tabbar{display:none}
+@media(max-width:767px){.navlinks,.navsearch{display:none!important}.tabbar{display:flex!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vue">
+<div style="min-height:100vh;position:relative;isolation:isolate">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--halo)"></div>
+<header class="glass" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(0,0,0,.06)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:72px;display:flex;align-items:center;gap:32px">
+<a href="index.html" style="font-weight:700;font-size:20px;color:#111;letter-spacing:-.02em">Marketplace</a>
+<nav class="navlinks" style="display:flex;gap:28px;font-size:15px">
+<a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a>
+<a href="Boutiques.html" aria-current="page" style="color:#111;font-weight:600">Boutiques</a>
+<a href="Annonces.html" style="color:#5F5F5A">Annonces</a>
+</nav>
+<div class="navsearch" style="flex:1;max-width:340px;margin-left:auto">
+<input class="field" style="min-height:40px;border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.8)" placeholder="Rechercher un produit, une boutique" aria-label="Rechercher">
+</div>
+<div style="display:flex;gap:4px;margin-left:auto">
+<a href="Compte.html" aria-label="Favoris" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
+<a href="Panier.html" aria-label="Panier, 2 articles" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span style="position:absolute;top:6px;right:4px;min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span></a>
+<a href="Connexion.html" aria-label="Mon compte" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 0">
+<div class="ph" style="height:clamp(160px,22vw,280px);border-radius:28px;font-size:14px">Bannière de la boutique</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;padding:0 clamp(8px,3vw,32px);margin-top:-48px">
+<span class="ph" style="width:112px;height:112px;border-radius:999px;border:6px solid #FAFAF8;font-size:24px;font-weight:700;color:#111">MK</span>
+<div style="flex:1 1 300px;padding-bottom:8px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h1 style="margin:0;font-size:clamp(30px,3.5vw,40px);letter-spacing:-.03em">Maison Kaba</h1><span style="display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--accent-hover);background:var(--accent-soft);padding:5px 10px;border-radius:999px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--accent)"/><path d="M8 12.5l2.6 2.5L16 9.5" fill="none" stroke="#fff" stroke-width="2"/></svg>Vérifiée</span></div>
+<p style="margin:6px 0 0;color:#5F5F5A">Douala · Mode · 64 produits</p>
+</div>
+<div style="display:flex;gap:10px;padding-bottom:8px"><a href="Boutique.html" class="btn btn-line">Suivre</a><a href="Boutique.html" class="btn btn-dark">Contacter sur WhatsApp</a></div>
+</div>
+<p style="max-width:680px;margin:24px clamp(8px,3vw,32px) 0;font-size:16px;line-height:1.7;color:#3D3C39">Robes, jupes et ensembles en wax, coupés et cousus dans notre atelier d'Akwa. Nouvel arrivage chaque vendredi.</p>
+
+<section aria-label="Statuts" style="display:flex;gap:16px;overflow-x:auto;padding:36px clamp(8px,3vw,32px) 8px">
+<sc-for list="{{statuts}}" as="s" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;gap:8px;min-width:150px"><div class="ph" style="width:150px;height:200px;border-radius:18px;border:2px solid var(--accent);box-sizing:border-box;font-size:12px">Statut</div><span style="font-size:13px;font-weight:600">{{s.texte}}</span><span style="font-size:12px;color:#5F5F5A">{{s.quand}}</span></div>
+</sc-for>
+</section>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;padding-top:40px;align-items:flex-start">
+<section style="flex:999 1 560px;min-width:0">
+<div style="display:flex;gap:6px;border-bottom:1px solid #E7E5E0;margin-bottom:28px" role="tablist">
+<sc-for list="{{onglets}}" as="o" hint-placeholder-count="3">
+<button role="tab" onClick="{{o.choisir}}" aria-selected="{{o.sel}}" style="min-height:48px;padding:0 16px;border:0;border-bottom:2px solid {{o.trait}};background:none;font:{{o.poids}} 15px Inter,sans-serif;color:{{o.couleur}};cursor:pointer">{{o.nom}}</button>
+</sc-for>
+</div>
+<div class="grid">
+<sc-for list="{{produits}}" as="p" hint-placeholder-count="6">
+<article style="display:flex;flex-direction:column;gap:10px">
+<a href="Produit.html" style="position:relative;display:block"><div class="ph" style="aspect-ratio:4/5">Photo produit</div><sc-if value="{{p.badge}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:12px;left:12px;background:#111;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px">{{p.badge}}</span></sc-if></a>
+<a href="Produit.html" style="color:#111;font-weight:600;font-size:15px">{{p.nom}}</a>
+<span style="font-weight:700">{{p.prix}}</span>
+</article>
+</sc-for>
+</div>
+</section>
+<aside style="flex:1 1 260px;max-width:320px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;font-size:14px">
+<strong style="font-size:16px">Livraison depuis Douala</strong>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;color:#5F5F5A">
+<span>Littoral</span><span style="text-align:right;color:var(--accent);font-weight:600">Gratuit</span>
+<span>Centre</span><span style="text-align:right;color:#111">2 000 FCFA</span>
+<span>Ouest</span><span style="text-align:right;color:#111">3 000 FCFA</span>
+<span>Nord</span><span style="text-align:right;color:#111">5 000 FCFA</span>
+</div>
+<div style="height:1px;background:#EFEDE8"></div>
+<span style="color:#5F5F5A;line-height:1.5">Paiement par MTN Mobile Money ou Orange Money, protégé jusqu'à la réception.</span>
+</aside>
+</div>
+</main>
+
+<footer style="border-top:1px solid #E7E5E0;margin-top:64px">
+<div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 104px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;font-size:14px;color:#5F5F5A">
+<div><div style="font-weight:700;font-size:18px;color:#111">Marketplace</div><p style="margin:8px 0 0;line-height:1.6">Achetez local, vendez en ligne. Votre argent reste protégé jusqu'à la réception.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Acheter</strong><a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a><a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a><a href="Annonces.html" style="color:#5F5F5A">Annonces</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Vendre</strong><a href="CreerBoutique.html" style="color:#5F5F5A">Créer ma boutique</a><a href="Vendeur.html" style="color:#5F5F5A">Espace vendeur</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Aide</strong><a href="Contact.html" style="color:#5F5F5A">Contact</a><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">MTN Mobile Money</span><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">Orange Money</span></div></div>
+</div>
+</footer>
+
+<nav class="tabbar glass" aria-label="Navigation principale" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:10;height:64px;border-radius:22px;border:1px solid rgba(0,0,0,.06);justify-content:space-around;align-items:center;font-size:11px">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
+<a href="Catalogue.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Catalogue</a>
+<a href="Panier.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Panier</a>
+<a href="Compte.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg>Compte</a>
+</nav>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { onglet: 'Produits' }; }
+  renderVals() {
+    const { onglet } = this.state;
+    const tous = [
+      { nom: 'Robe portefeuille en wax', prix: '21 000 FCFA', badge: '−19 %', flash: false },
+      { nom: 'Robe Hotline', prix: '18 500 FCFA', badge: '', flash: false },
+      { nom: 'Chemise en lin', prix: '11 900 FCFA', badge: 'Flash', flash: true },
+      { nom: 'Jupe plissée', prix: '9 500 FCFA', badge: '', flash: false },
+      { nom: 'Ensemble wax deux pièces', prix: '24 000 FCFA', badge: 'Nouveau', flash: false },
+      { nom: 'Kimono léger', prix: '12 000 FCFA', badge: 'Flash', flash: true }
+    ];
+    return {
+      statuts: [{ texte: 'Arrivage du vendredi', quand: 'il y a 2 h' }, { texte: 'Nouvelles couleurs', quand: 'il y a 6 h' }, { texte: '−20 % ce week-end', quand: 'il y a 20 h' }],
+      onglets: ['Produits', 'Ventes flash', 'Annonces'].map((nom) => ({ nom, sel: nom === onglet ? 'true' : 'false', trait: nom === onglet ? '#111' : 'transparent',
+        poids: nom === onglet ? '600' : '500', couleur: nom === onglet ? '#111' : '#5F5F5A', choisir: () => this.setState({ onglet: nom }) })),
+      produits: onglet === 'Ventes flash' ? tous.filter((p) => p.flash) : onglet === 'Annonces' ? [] : tous
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panier · Maquette marketplace (thèmes fêtes)</title>
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:var(--fond);color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+.glass{background:rgba(255,255,255,.42);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.ph{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);box-sizing:border-box;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#55534E;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:0;cursor:pointer;box-sizing:border-box}
+.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#2A2A2A;color:#fff}
+.btn-line{background:rgba(255,255,255,.55);color:#111;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.btn-line:hover{color:#111;border-color:#111}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);font-size:14px;color:#111;white-space:nowrap;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.field{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.62);font:15px Inter,sans-serif;color:#111}
+.tabbar{display:none}
+@media(max-width:767px){.navlinks,.navsearch{display:none!important}.tabbar{display:flex!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vue">
+<div style="min-height:100vh;position:relative;isolation:isolate">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--halo)"></div>
+<header class="glass" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(0,0,0,.06)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:72px;display:flex;align-items:center;gap:32px">
+<a href="index.html" style="font-weight:700;font-size:20px;color:#111;letter-spacing:-.02em">Marketplace</a>
+<nav class="navlinks" style="display:flex;gap:28px;font-size:15px">
+<a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a>
+<a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a>
+<a href="Annonces.html" style="color:#5F5F5A">Annonces</a>
+</nav>
+<div class="navsearch" style="flex:1;max-width:340px;margin-left:auto">
+<input class="field" style="min-height:40px;border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.8)" placeholder="Rechercher un produit, une boutique" aria-label="Rechercher">
+</div>
+<div style="display:flex;gap:4px;margin-left:auto">
+<a href="Compte.html" aria-label="Favoris" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
+<a href="Panier.html" aria-label="Panier, 2 articles" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span style="position:absolute;top:6px;right:4px;min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span></a>
+<a href="Connexion.html" aria-label="Mon compte" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 0">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div><h1 style="margin:0;font-size:clamp(36px,4vw,48px);letter-spacing:-.03em">Panier</h1><p style="margin:6px 0 0;color:#5F5F5A">{{nbArticles}} articles de 2 boutiques</p></div>
+<button onClick="{{vider}}" style="border:0;background:none;color:#5F5F5A;font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px">Vider le panier</button>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;padding-top:36px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<sc-for list="{{groupes}}" as="g" hint-placeholder-count="2">
+<section style="background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:8px 24px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #EFEDE8">
+<a href="Boutique.html" style="color:#111;font-weight:600;display:flex;gap:10px;align-items:center"><span class="ph" style="width:32px;height:32px;border-radius:999px;font-size:11px;color:#111">{{g.initiales}}</span>{{g.nom}}</a>
+<span style="font-size:13px;color:#5F5F5A">Expédié depuis {{g.ville}}</span>
+</div>
+<sc-for list="{{g.lignes}}" as="l" hint-placeholder-count="2">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid #F3F1ED">
+<div class="ph" style="width:88px;height:104px;border-radius:14px;flex:none;font-size:11px">Photo</div>
+<div style="flex:1 1 180px;display:flex;flex-direction:column;gap:4px"><a href="Produit.html" style="color:#111;font-weight:600">{{l.nom}}</a><span style="font-size:13px;color:#5F5F5A">{{l.detail}}</span><button onClick="{{l.retirer}}" style="align-self:flex-start;border:0;background:none;padding:0;margin-top:6px;color:#5F5F5A;font:13px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:24px">Retirer</button></div>
+<div style="display:flex;align-items:center;border:1px solid #E2E0DA;border-radius:999px;height:44px">
+<button onClick="{{l.moins}}" aria-label="Retirer un" style="width:44px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;color:#111">−</button>
+<span style="min-width:20px;text-align:center;font-weight:600">{{l.qte}}</span>
+<button onClick="{{l.plus}}" aria-label="Ajouter un" style="width:44px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;color:#111">+</button>
+</div>
+<span style="min-width:110px;text-align:right;font-weight:700">{{l.total}}</span>
+</div>
+</sc-for>
+</section>
+</sc-for>
+<a href="Catalogue.html" style="font-weight:600">← Continuer mes achats</a>
+</div>
+
+<aside style="flex:1 1 320px;max-width:400px;position:sticky;top:96px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+<h2 style="margin:0;font-size:20px">Récapitulatif</h2>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#5F5F5A">Sous-total</span><span>{{sousTotal}}</span></div>
+<sc-if value="{{promoOk}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:var(--accent)">Code BIENVENUE10</span><span style="color:var(--accent)">{{remise}}</span></div></sc-if>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#5F5F5A">Livraison</span><span style="color:#5F5F5A">À l'étape suivante</span></div>
+<div style="display:flex;gap:8px"><input class="field" style="min-height:44px" placeholder="Code promo" aria-label="Code promo" value="BIENVENUE10"><button onClick="{{appliquer}}" class="btn btn-line" style="flex:none">Appliquer</button></div>
+<div style="height:1px;background:#EFEDE8"></div>
+<div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Total</span><span>{{total}}</span></div>
+<a href="Commande.html" class="btn btn-dark" style="min-height:52px">Passer la commande</a>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5F5F5A;display:flex;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.6" style="flex:none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/></svg>Votre argent reste bloqué jusqu'à ce que vous confirmiez la réception.</p>
+</aside>
+</div>
+</main>
+
+<footer style="border-top:1px solid #E7E5E0;margin-top:64px">
+<div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 104px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;font-size:14px;color:#5F5F5A">
+<div><div style="font-weight:700;font-size:18px;color:#111">Marketplace</div><p style="margin:8px 0 0;line-height:1.6">Achetez local, vendez en ligne. Votre argent reste protégé jusqu'à la réception.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Acheter</strong><a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a><a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a><a href="Annonces.html" style="color:#5F5F5A">Annonces</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Vendre</strong><a href="CreerBoutique.html" style="color:#5F5F5A">Créer ma boutique</a><a href="Vendeur.html" style="color:#5F5F5A">Espace vendeur</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Aide</strong><a href="Contact.html" style="color:#5F5F5A">Contact</a><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">MTN Mobile Money</span><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">Orange Money</span></div></div>
+</div>
+</footer>
+
+<nav class="tabbar glass" aria-label="Navigation principale" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:10;height:64px;border-radius:22px;border:1px solid rgba(0,0,0,.06);justify-content:space-around;align-items:center;font-size:11px">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
+<a href="Catalogue.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Catalogue</a>
+<a href="Panier.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--accent);font-weight:600;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Panier</a>
+<a href="Compte.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg>Compte</a>
+</nav>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { promo: false, lignes: [
+      { id: 'a', b: 'mk', nom: 'Robe portefeuille en wax', detail: 'Bleu indigo · Taille M', prix: 21000, qte: 1 },
+      { id: 'b', b: 'mk', nom: 'Chemise en lin', detail: 'Blanc · Taille L', prix: 14000, qte: 2 },
+      { id: 'c', b: 'tp', nom: 'Écouteurs sans fil', detail: 'Noir', prix: 14800, qte: 1 }
+    ] };
+  }
+  renderVals() {
+    const { lignes, promo } = this.state;
+    const f = (n) => n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' FCFA';
+    const maj = (id, d) => this.setState({ lignes: lignes.map((l) => l.id === id ? { ...l, qte: Math.max(1, l.qte + d) } : l) });
+    const sous = lignes.reduce((s, l) => s + l.prix * l.qte, 0);
+    const remise = promo ? Math.round(sous * 0.1) : 0;
+    const boutiques = [{ id: 'mk', nom: 'Maison Kaba', initiales: 'MK', ville: 'Douala' }, { id: 'tp', nom: 'TechPoint', initiales: 'TP', ville: 'Yaoundé' }];
+    const groupes = boutiques.map((b) => ({ ...b, lignes: lignes.filter((l) => l.b === b.id).map((l) => ({ ...l, total: f(l.prix * l.qte),
+      plus: () => maj(l.id, 1), moins: () => maj(l.id, -1), retirer: () => this.setState({ lignes: lignes.filter((x) => x.id !== l.id) }) })) }))
+      .filter((g) => g.lignes.length);
+    return {
+      groupes, nbArticles: lignes.reduce((s, l) => s + l.qte, 0),
+      sousTotal: f(sous), promoOk: promo, remise: '− ' + f(remise), total: f(sous - remise),
+      appliquer: () => this.setState({ promo: true }), vider: () => this.setState({ lignes: [] })
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
