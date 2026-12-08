@@ -16,7 +16,13 @@ La même maquette que `maquette/`, avec des thèmes qui changent selon les fête
 | Un bandeau avec le message et le code promo de la fête | La police et les espaces |
 | Une seule décoration légère (neige, confettis, cœurs, étoiles) | Le contenu des pages |
 
-La décoration se coupe toute seule si le téléphone demande moins d'animations.
+Les petites touches en plus :
+
+- **Noël** : bonnet de Noël sur le logo et sur le titre de chaque page, guirlande lumineuse qui clignote sous le bandeau, neige posée sur la grande photo de l'accueil, flocons.
+- **Nouvel An** : chapeau de fête doré sur le logo et les titres, guirlande dorée, confettis.
+- **Saint-Valentin, Fête nationale, Ramadan et Tabaski** : un petit signe à côté du logo (cœur, étoile, croissant).
+
+Tout est fait en CSS, sans image à télécharger. Les animations se coupent toutes seules si le téléphone demande moins d'animations.
 
 ## Les thèmes
 
