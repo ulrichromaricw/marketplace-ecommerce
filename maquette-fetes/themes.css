@@ -193,3 +193,88 @@
 .fete-liste button:hover,
 .fete-liste button[aria-checked="true"] { background: rgba(17,17,17,.06); }
 .fete-liste small { color: #5F5F5A; margin-left: auto; font-size: 12px; }
+
+
+/* ================= Petites décorations par fête ================= */
+
+/* Guirlande lumineuse sous le bandeau (Noël, Nouvel An) */
+.fete-bandeau.actif::after,
+.fete-bandeau.actif::before,
+.fete-bandeau.actif .fete-bandeau-in::after {
+  content: none;
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -15px;
+  height: 26px;
+  background-size: 128px 21px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+[data-theme="noel"] .fete-bandeau.actif::after { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Cpath d=%22M0 3Q40 15 80 3T160 3%22 fill=%22none%22 stroke=%22%233D3C39%22 stroke-width=%221.3%22/%3E%3Crect x=%2218%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%2220%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23E53935%22/%3E%3Cellipse cx=%2218.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%2258%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%2260%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23FBC02D%22/%3E%3Cellipse cx=%2258.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%2298%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%22100%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%232E7D32%22/%3E%3Cellipse cx=%2298.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%22138%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%22140%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%231E88E5%22/%3E%3Cellipse cx=%22138.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E"); }
+[data-theme="noel"] .fete-bandeau.actif::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Ccircle cx=%2220%22 cy=%2217%22 r=%2210%22 fill=%22%23E53935%22 opacity=%22.35%22/%3E%3Ccircle cx=%22100%22 cy=%2217%22 r=%2210%22 fill=%22%232E7D32%22 opacity=%22.35%22/%3E%3C/svg%3E"); animation: fete-scintille 1.6s ease-in-out infinite; }
+[data-theme="noel"] .fete-bandeau.actif .fete-bandeau-in::after { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Ccircle cx=%2260%22 cy=%2217%22 r=%2210%22 fill=%22%23FBC02D%22 opacity=%22.35%22/%3E%3Ccircle cx=%22140%22 cy=%2217%22 r=%2210%22 fill=%22%231E88E5%22 opacity=%22.35%22/%3E%3C/svg%3E"); animation: fete-scintille 1.6s ease-in-out .8s infinite; }
+[data-theme="nouvel-an"] .fete-bandeau.actif::after { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Cpath d=%22M0 3Q40 15 80 3T160 3%22 fill=%22none%22 stroke=%22%233D3C39%22 stroke-width=%221.3%22/%3E%3Crect x=%2218%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%2220%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23CA8A04%22/%3E%3Cellipse cx=%2218.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%2258%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%2260%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23FDE68A%22/%3E%3Cellipse cx=%2258.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%2298%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%22100%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23A16207%22/%3E%3Cellipse cx=%2298.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3Crect x=%22138%22 y=%228%22 width=%224%22 height=%224%22 rx=%221%22 fill=%22%233D3C39%22/%3E%3Cellipse cx=%22140%22 cy=%2217%22 rx=%224%22 ry=%225.5%22 fill=%22%23FFFFFF%22/%3E%3Cellipse cx=%22138.7%22 cy=%2215%22 rx=%221.2%22 ry=%222%22 fill=%22%23fff%22 opacity=%22.7%22/%3E%3C/svg%3E"); }
+[data-theme="nouvel-an"] .fete-bandeau.actif::before { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Ccircle cx=%2220%22 cy=%2217%22 r=%2210%22 fill=%22%23CA8A04%22 opacity=%22.35%22/%3E%3Ccircle cx=%22100%22 cy=%2217%22 r=%2210%22 fill=%22%23A16207%22 opacity=%22.35%22/%3E%3C/svg%3E"); animation: fete-scintille 1.2s ease-in-out infinite; }
+[data-theme="nouvel-an"] .fete-bandeau.actif .fete-bandeau-in::after { content: ""; background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2226%22 viewBox=%220 0 160 26%22%3E%3Ccircle cx=%2260%22 cy=%2217%22 r=%2210%22 fill=%22%23FDE68A%22 opacity=%22.35%22/%3E%3Ccircle cx=%22140%22 cy=%2217%22 r=%2210%22 fill=%22%23FFFFFF%22 opacity=%22.35%22/%3E%3C/svg%3E"); animation: fete-scintille 1.2s ease-in-out .6s infinite; }
+@keyframes fete-scintille { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+[data-theme="noel"] .fete-bandeau.actif,
+[data-theme="nouvel-an"] .fete-bandeau.actif { margin-bottom: 0; }
+
+/* Chapeau sur le logo et sur les grands titres */
+header > div > a:first-child,
+main h1 { position: relative; }
+[data-theme="noel"] header > div > a:first-child::before,
+[data-theme="noel"] main h1::before,
+[data-theme="nouvel-an"] header > div > a:first-child::before,
+[data-theme="nouvel-an"] main h1::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: no-repeat center / contain;
+}
+[data-theme="noel"] header > div > a:first-child::before,
+[data-theme="noel"] main h1::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22%3E%3Cpath d=%22M16 76C26 44 48 16 84 12c14-2 22 8 18 20-8-8-17-7-22 1-7 12-6 28-2 43z%22 fill=%22%23C62828%22/%3E%3Cpath d=%22M84 12c14-2 22 8 18 20-8-8-17-7-22 1-4 7-6 15-6 24-6-16-4-34 10-45z%22 fill=%22%239F1D1D%22 opacity=%22.55%22/%3E%3Crect x=%226%22 y=%2268%22 width=%2288%22 height=%2222%22 rx=%2211%22 fill=%22%23fff%22/%3E%3Crect x=%226%22 y=%2268%22 width=%2288%22 height=%2222%22 rx=%2211%22 fill=%22none%22 stroke=%22%23E2E0DA%22 stroke-width=%222%22/%3E%3Ccircle cx=%22104%22 cy=%2234%22 r=%2212%22 fill=%22%23fff%22 stroke=%22%23E2E0DA%22 stroke-width=%222%22/%3E%3C/svg%3E");
+  width: .8em; height: .68em;
+  left: -.24em; top: -.4em;
+  transform: rotate(-16deg);
+}
+[data-theme="noel"] header > div > a:first-child::before {
+  width: 1.05em; height: .9em;
+  left: -.36em; top: -.5em;
+}
+[data-theme="nouvel-an"] header > div > a:first-child::before,
+[data-theme="nouvel-an"] main h1::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 110%22%3E%3Cpath d=%22M50 8L86 96H14z%22 fill=%22%23CA8A04%22/%3E%3Cpath d=%22M38 37l29 10M30 56l43 14M22 76l56 18%22 stroke=%22%23111%22 stroke-width=%226%22 opacity=%22.85%22/%3E%3Cpath d=%22M50 8L86 96H14z%22 fill=%22none%22 stroke=%22%23A16207%22 stroke-width=%223%22/%3E%3Ccircle cx=%2250%22 cy=%229%22 r=%229%22 fill=%22%23FDE68A%22/%3E%3Cpath d=%22M50 0v18M41 9h18%22 stroke=%22%23fff%22 stroke-width=%223%22/%3E%3C/svg%3E");
+  width: .36em; height: .4em;
+  left: .1em; top: -.36em;
+  transform: rotate(-12deg);
+}
+[data-theme="nouvel-an"] header > div > a:first-child::before {
+  width: .8em; height: .9em;
+  left: -.12em; top: -.66em;
+}
+
+/* Neige posée sur la grande photo de l'accueil (Noël) */
+[data-theme="noel"] main > section:first-child .ph { position: relative; }
+[data-theme="noel"] main > section:first-child .ph::before {
+  content: "";
+  position: absolute;
+  left: -2px; right: -2px; top: -6px;
+  height: 34px;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 40%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 0h400v14c-14 10-26 2-38 8s-20 16-36 8-22-12-38-4-24 14-42 6-26-12-42-4-22 18-40 10-24-14-40-6-26 12-44 6-22-14-40-6-24 16-40 8V0z%22 fill=%22%23fff%22/%3E%3C/svg%3E") no-repeat top / 100% 100%;
+  border-radius: 28px 28px 0 0;
+  filter: drop-shadow(0 2px 2px rgba(17,17,17,.08));
+  pointer-events: none;
+}
+
+/* Un petit signe après le logo pour les autres fêtes */
+[data-theme="saint-valentin"] header > div > a:first-child::after { content: "♥"; color: var(--accent); font-size: .7em; margin-left: .25em; vertical-align: .35em; }
+[data-theme="fete-nationale"] header > div > a:first-child::after { content: "★"; color: #FCD116; -webkit-text-stroke: .5px #CA8A04; font-size: .75em; margin-left: .25em; vertical-align: .3em; }
+[data-theme="aid"] header > div > a:first-child::after { content: "☾"; color: #CA8A04; font-size: .8em; margin-left: .25em; vertical-align: .2em; }
+[data-theme="nouvel-an"] header > div > a:first-child::after { content: "✦"; color: #CA8A04; font-size: .6em; margin-left: .3em; vertical-align: .55em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fete-bandeau.actif::before,
+  .fete-bandeau.actif .fete-bandeau-in::after { animation: none; opacity: .6; }
+}
