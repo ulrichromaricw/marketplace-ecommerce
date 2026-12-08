@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thèmes des fêtes · Maquette marketplace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="themes.css">
+<style>
+body{margin:0;background:#ECEFEC;color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.halo{position:fixed;inset:0;z-index:-1;background:var(--halo)}
+main{max-width:1100px;margin:0 auto;padding:64px clamp(16px,4vw,40px) 80px}
+h1{margin:0 0 12px;font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;line-height:1.05}
+.intro{margin:0 0 40px;font-size:17px;line-height:1.6;color:#5F5F5A;max-width:640px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.carte{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:saturate(170%) blur(22px);-webkit-backdrop-filter:saturate(170%) blur(22px);text-decoration:none;color:#111;transition:transform .2s}
+.carte:hover{transform:translateY(-3px)}
+.apercu{height:110px;border-radius:16px;background:#ECEFEC;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.8)}
+.apercu i{position:absolute;inset:0;background:var(--halo)}
+.apercu b{position:absolute;left:16px;bottom:16px;padding:8px 16px;border-radius:999px;background:var(--accent);color:#fff;font:600 13px Inter,sans-serif}
+.apercu em{position:absolute;right:16px;top:16px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 12px Inter,sans-serif;font-style:normal}
+.carte h2{margin:0;font-size:19px;letter-spacing:-.01em}
+.carte p{margin:0;font-size:14px;color:#5F5F5A}
+.carte span.lien{font-size:14px;font-weight:600;color:var(--accent)}
+.pages{margin-top:56px}
+.pages h2{font-size:22px;margin:0 0 16px}
+.pages div{display:flex;flex-wrap:wrap;gap:10px}
+.pages a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);color:#111;text-decoration:none;font-size:14px}
+.regle{margin-top:48px;padding:24px;border-radius:24px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);font-size:15px;line-height:1.6;color:#3D3C39}
+.regle strong{color:#111}
+</style>
+</head>
+<body>
+<div class="halo"></div>
+<main>
+<h1>Les thèmes des fêtes</h1>
+<p class="intro">Le site change de couleur d'accent, de halo et de message selon la fête, avec une seule décoration légère. Le verre, la mise en page et la police restent les mêmes toute l'année. Choisissez un thème pour voir l'accueil, puis naviguez : le thème vous suit sur toutes les pages.</p>
+<div class="grille" id="grille"></div>
+<section class="pages">
+<h2>Voir une autre page avec le thème choisi</h2>
+<div>
+<a href="index.html">Accueil</a><a href="Catalogue.html">Catalogue</a><a href="Produit.html">Fiche produit</a><a href="Panier.html">Panier</a><a href="Commande.html">Commande</a><a href="Confirmation.html">Confirmation</a><a href="Annonces.html">Annonces</a><a href="Connexion.html">Connexion</a><a href="Compte.html">Mon compte</a><a href="Boutiques.html">Boutiques</a><a href="Boutique.html">Page boutique</a><a href="CreerBoutique.html">Créer ma boutique</a><a href="Vendeur.html">Espace vendeur</a><a href="ProduitForm.html">Formulaire produit</a><a href="Contact.html">Contact</a>
+</div>
+</section>
+<div class="regle"><strong>La règle pour l'équipe :</strong> dans nos pages, toujours écrire les couleurs avec les variables (<code>var(--accent)</code>), jamais en dur. C'est ce qui permet au thème de s'appliquer partout sans toucher aux pages.</div>
+</main>
+<script>
+var themes=[
+ ['normal','Normal',"Toute l'année",''],
+ ['noel','Noël','1er – 26 décembre','NOEL10'],
+ ['nouvel-an','Nouvel An','27 déc. – 3 janvier','BONNEANNEE'],
+ ['jeunesse','Fête de la Jeunesse','5 – 11 février','JEUNESSE'],
+ ['saint-valentin','Saint-Valentin','12 – 14 février','LOVE14'],
+ ['fete-nationale','Fête nationale','15 – 20 mai','20MAI'],
+ ['aid','Ramadan et Tabaski','Dates à saisir chaque année','FETE'],
+ ['rentree','Rentrée scolaire','25 août – 10 septembre','RENTREE']
+];
+var g=document.getElementById('grille');
+themes.forEach(function(t){
+ var a=document.createElement('a');a.className='carte';a.href='index.html?theme='+t[0];a.setAttribute('data-theme',t[0]);
+ a.innerHTML='<div class="apercu"><i></i>'+(t[3]?'<em>Code '+t[3]+'</em>':'')+'<b>Voir le catalogue</b></div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><span class="lien">Voir l\'accueil →</span>';
+ g.appendChild(a);
+});
+</script>
+</body>
+</html>

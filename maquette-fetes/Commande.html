@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commande · Maquette marketplace (thèmes fêtes)</title>
+<link rel="stylesheet" href="themes.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:var(--fond);color:#111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+.glass{background:rgba(255,255,255,.42);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 24px}
+.ph{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.7);box-sizing:border-box;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#55534E;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;border:0;cursor:pointer;box-sizing:border-box}
+.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#2A2A2A;color:#fff}
+.btn-line{background:rgba(255,255,255,.55);color:#111;border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.btn-line:hover{color:#111;border-color:#111}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.55);font-size:14px;color:#111;white-space:nowrap;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.field{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border:1px solid rgba(255,255,255,.9);border-radius:12px;background:rgba(255,255,255,.62);font:15px Inter,sans-serif;color:#111}
+.tabbar{display:none}
+@media(max-width:767px){.navlinks,.navsearch{display:none!important}.tabbar{display:flex!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="vue">
+<div style="min-height:100vh;position:relative;isolation:isolate">
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--halo)"></div>
+<header class="glass" style="position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(0,0,0,.06)">
+<div style="max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:72px;display:flex;align-items:center;gap:32px">
+<a href="index.html" style="font-weight:700;font-size:20px;color:#111;letter-spacing:-.02em">Marketplace</a>
+<nav class="navlinks" style="display:flex;gap:28px;font-size:15px">
+<a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a>
+<a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a>
+<a href="Annonces.html" style="color:#5F5F5A">Annonces</a>
+</nav>
+<div class="navsearch" style="flex:1;max-width:340px;margin-left:auto">
+<input class="field" style="min-height:40px;border-radius:999px;padding:8px 18px;background:rgba(255,255,255,.8)" placeholder="Rechercher un produit, une boutique" aria-label="Rechercher">
+</div>
+<div style="display:flex;gap:4px;margin-left:auto">
+<a href="Compte.html" aria-label="Favoris" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></a>
+<a href="Panier.html" aria-label="Panier, 2 articles" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span style="position:absolute;top:6px;right:4px;min-width:18px;height:18px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">2</span></a>
+<a href="Connexion.html" aria-label="Mon compte" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#111"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 0">
+<h1 style="margin:0;font-size:clamp(36px,4vw,48px);letter-spacing:-.03em">Commande</h1>
+<ol style="list-style:none;margin:20px 0 0;padding:0;display:flex;gap:24px;flex-wrap:wrap;font-size:14px">
+<li style="display:flex;align-items:center;gap:8px;font-weight:600"><span style="width:26px;height:26px;border-radius:999px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">1</span>Livraison</li>
+<li style="display:flex;align-items:center;gap:8px;font-weight:600"><span style="width:26px;height:26px;border-radius:999px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px">2</span>Paiement</li>
+<li style="display:flex;align-items:center;gap:8px;color:#5F5F5A"><span style="width:26px;height:26px;border-radius:999px;border:1px solid #D4D1CA;display:flex;align-items:center;justify-content:center;font-size:12px">3</span>Confirmation</li>
+</ol>
+
+<div style="display:flex;flex-wrap:wrap;gap:40px;padding-top:36px;align-items:flex-start">
+<form style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<fieldset style="margin:0;border:1px solid #E7E5E0;border-radius:24px;background:#fff;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<legend style="font-size:20px;font-weight:700;padding:0 8px">Vos coordonnées</legend>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Nom complet<input class="field" value="Ulrich Wakangne"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Téléphone<input class="field" value="6 99 12 34" aria-invalid="true" aria-describedby="err-tel" style="border-color:#B42318"><span id="err-tel" style="font-weight:500;font-size:13px;color:#B42318">Indiquez un numéro à 9 chiffres.</span></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Ville<input class="field" value="Yaoundé"></label>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600">Quartier et point de repère<input class="field" placeholder="Ex. Eyang, près de l'Institut Saint Jean"></label>
+</fieldset>
+
+<fieldset style="margin:0;border:1px solid #E7E5E0;border-radius:24px;background:#fff;padding:28px;display:flex;flex-direction:column;gap:14px">
+<legend style="font-size:20px;font-weight:700;padding:0 8px">Région de livraison</legend>
+<p style="margin:0;font-size:14px;color:#5F5F5A">Le tarif dépend de la région de chaque boutique. Ici : Maison Kaba (Douala) et TechPoint (Yaoundé).</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+<sc-for list="{{regions}}" as="r" hint-placeholder-count="4">
+<button type="button" onClick="{{r.choisir}}" aria-pressed="{{r.actif}}" style="text-align:left;min-height:72px;padding:14px 16px;border-radius:16px;border:{{r.bord}};background:#fff;cursor:pointer;font:14px Inter,sans-serif;color:#111;display:flex;flex-direction:column;gap:4px"><strong>{{r.nom}}</strong><span style="color:#5F5F5A">{{r.tarif}} · {{r.delai}}</span></button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="margin:0;border:1px solid #E7E5E0;border-radius:24px;background:#fff;padding:28px;display:flex;flex-direction:column;gap:14px">
+<legend style="font-size:20px;font-weight:700;padding:0 8px">Paiement</legend>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<sc-for list="{{paiements}}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{p.choisir}}" aria-pressed="{{p.actif}}" style="text-align:left;min-height:72px;padding:14px 16px;border-radius:16px;border:{{p.bord}};background:#fff;cursor:pointer;font:14px Inter,sans-serif;color:#111;display:flex;align-items:center;gap:14px"><span style="width:40px;height:40px;border-radius:12px;background:{{p.pastille}};flex:none"></span><span style="display:flex;flex-direction:column;gap:2px"><strong>{{p.nom}}</strong><span style="color:#5F5F5A">Confirmation sur votre téléphone</span></span></button>
+</sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;max-width:320px">Numéro {{paiementNom}}<input class="field" value="6 99 12 34 56"></label>
+</fieldset>
+</form>
+
+<aside style="flex:1 1 320px;max-width:400px;position:sticky;top:96px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:0 10px 30px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.9);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+<h2 style="margin:0;font-size:20px">Votre commande</h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Robe portefeuille en wax × 1</span><span>21 000</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Chemise en lin × 2</span><span>28 000</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span>Écouteurs sans fil × 1</span><span>14 800</span></div>
+</div>
+<div style="height:1px;background:#EFEDE8"></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#5F5F5A">Articles</span><span>63 800 FCFA</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:var(--accent)">Code BIENVENUE10</span><span style="color:var(--accent)">− 6 380 FCFA</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px"><span style="color:#5F5F5A">Livraison · {{regionNom}}</span><span>{{frais}}</span></div>
+<div style="height:1px;background:#EFEDE8"></div>
+<div style="display:flex;justify-content:space-between;font-size:20px;font-weight:700"><span>Total à payer</span><span>{{total}}</span></div>
+<a href="Confirmation.html" class="btn btn-dark" style="min-height:52px">Payer {{total}}</a>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5F5F5A">Paiement simulé pour le projet. L'argent reste bloqué jusqu'à votre confirmation de réception.</p>
+</aside>
+</div>
+</main>
+
+<footer style="border-top:1px solid #E7E5E0;margin-top:64px">
+<div style="max-width:1200px;margin:0 auto;padding:48px clamp(16px,4vw,40px) 104px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;font-size:14px;color:#5F5F5A">
+<div><div style="font-weight:700;font-size:18px;color:#111">Marketplace</div><p style="margin:8px 0 0;line-height:1.6">Achetez local, vendez en ligne. Votre argent reste protégé jusqu'à la réception.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Acheter</strong><a href="Catalogue.html" style="color:#5F5F5A">Catalogue</a><a href="Boutiques.html" style="color:#5F5F5A">Boutiques</a><a href="Annonces.html" style="color:#5F5F5A">Annonces</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Vendre</strong><a href="CreerBoutique.html" style="color:#5F5F5A">Créer ma boutique</a><a href="Vendeur.html" style="color:#5F5F5A">Espace vendeur</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><strong style="color:#111">Aide</strong><a href="Contact.html" style="color:#5F5F5A">Contact</a><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">MTN Mobile Money</span><span class="chip" style="min-height:30px;font-size:12px;padding:0 12px">Orange Money</span></div></div>
+</div>
+</footer>
+
+<nav class="tabbar glass" aria-label="Navigation principale" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:10;height:64px;border-radius:22px;border:1px solid rgba(0,0,0,.06);justify-content:space-around;align-items:center;font-size:11px">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Accueil</a>
+<a href="Catalogue.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Catalogue</a>
+<a href="Panier.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--accent);font-weight:600;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Panier</a>
+<a href="Compte.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#5F5F5A;min-width:56px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.8 4.6-6 8-6s6.4 2.2 8 6"/></svg>Compte</a>
+</nav>
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { region: 'Centre', paiement: 'orange' }; }
+  renderVals() {
+    const { region, paiement } = this.state;
+    const f = (n) => n === 0 ? 'Gratuit' : n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' FCFA';
+    const liste = [
+      { nom: 'Centre', prix: 2000, delai: '1 à 2 jours' },
+      { nom: 'Littoral', prix: 2000, delai: '1 à 2 jours' },
+      { nom: 'Ouest', prix: 3000, delai: '3 jours' },
+      { nom: 'Nord', prix: 5000, delai: '5 jours' }
+    ];
+    const r = liste.find((x) => x.nom === region);
+    const pays = [
+      { id: 'mtn', nom: 'MTN Mobile Money', pastille: '#F5C400' },
+      { id: 'orange', nom: 'Orange Money', pastille: '#F26B1D' }
+    ];
+    const total = 63800 - 6380 + r.prix;
+    return {
+      regions: liste.map((x) => ({ nom: x.nom, delai: x.delai, tarif: f(x.prix), actif: x.nom === region ? 'true' : 'false',
+        bord: x.nom === region ? '2px solid #111' : '1px solid #E2E0DA', choisir: () => this.setState({ region: x.nom }) })),
+      paiements: pays.map((p) => ({ ...p, actif: p.id === paiement ? 'true' : 'false', bord: p.id === paiement ? '2px solid #111' : '1px solid #E2E0DA', choisir: () => this.setState({ paiement: p.id }) })),
+      paiementNom: pays.find((p) => p.id === paiement).nom,
+      regionNom: region, frais: f(r.prix), total: f(total)
+    };
+  }
+}
+dcMount(Component);
+</script>
+</body>
+</html>
