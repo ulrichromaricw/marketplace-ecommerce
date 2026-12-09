@@ -1,0 +1,99 @@
+/* Ici c'est ou sera le style css commun a 
+toute les pages
+SVP ne pas modifier sans me demander MERCI (ROMARIC)*/
+
+/*  . LES VARIABLES : on range les valeurs  dans le root*/
+
+/* :root = la balise <html>, qui contient toute la page.
+   Ce qu'on range ici, tout le site peut le lire avec var(). */
+:root {
+
+  /* Couleurs principales : 1 (mêmes noms que maquette-fetes/themes.css,
+   pour que les thèmes des fêtes marchent sur notre site) */
+  --accent:#0F766E;/*La seule couleur d'action : liens, onglet actif, compteur du panier. Si c'est vert, c'est qu'on peut cliquer.*/
+  --fond: #ECEFEC; /* Le gris très clair derrière toute la page.*/
+  --accent-hover: #0B5A54;/*Le même vert en plus foncé, quand la souris passe sur un lien.*/
+  --accent-soft: #E6F2F0;/*Le même vert en très pâle, pour les fonds doux, comme l'étiquette « Paiement protégé » de l'accueil.*/
+ 
+  /* Textes : 2 couleurs suffisent pour une hiérarchie claire(Deux couleurs suffisent pour créer une hiérarchie : l'œil lit d'abord le noir, puis le gris.) */
+  --texte: #111;            /* texte principal : titres, noms, prix */
+  --texte-doux: #5F5F5A;    /* texte secondaire : sous-titres, boutique, pied de page */
+  --texte: #111;            /* texte principal : titres, noms, prix */
+  --texte-doux: #5F5F5A;    /* texte secondaire : sous-titres, boutique, pied de page */
+
+  /* Halo : 3 taches de couleur très transparentes derrière la page.
+    Sans elles, le verre n'aurait rien à flouter. */
+  --halo-1: rgba(15, 118, 110, .20);   /* vert, à 20 % (opacite)*/
+  --halo-2: rgba(194, 140, 80, .18);   /* sable, à 18 % */
+  --halo-3: rgba(46, 58, 107, 0.12);    /* bleu nuit, à 12 % */
+
+  /* Verre dépoli des cartes */
+  --verre: rgba(255, 255, 255, .5);    /* blanc à 50 % : on voit le halo à travers */
+  --verre-bord: rgba(255, 255, 255, .8); /* bordure plus blanche : l'arête de la vitre */
+  --verre-flou: blur(22px) saturate(170%); /* floute ce qui est derrière + ravive les couleurs */
+
+  /* Formes : une seule valeur pour que toutes les pages se ressemblent */
+  --r-carte: 24px;          /* arrondi des coins des cartes */
+  --r-pilule: 999px;        /* arrondi énorme = forme de pilule (boutons, chips) */
+  --ombre: 0 10px 30px rgba(17, 17, 17, .06); /* ombre légère : décalage x, décalage y, flou, couleur */
+
+  /* Mise en page */
+  --largeur: 1200px;        /* largeur max du contenu, pour ne pas s'étaler sur grand écran */
+
+  /* Police, avec des polices de secours si Inter ne charge pas */
+  --police: Inter, system-ui, sans-serif;
+}
+
+/*         . LA BASE : on utilise les valeurs  */
+
+/* Par défaut, le navigateur calcule la largeur SANS la bordure ni
+   l'espace intérieur, et les blocs débordent. border-box les inclut :
+   une boîte de 300px fait vraiment 300px. * = tous les éléments. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                     /* le navigateur ajoute 8px de marge autour de la page : on l'enlève */
+  min-height: 100vh;             /* la page fait au moins la hauteur de l'écran (vh = hauteur de la fenêtre) */
+  background: var(--fond);       /* on va chercher le gris rangé dans :root */
+  color: var(--texte);           /* tout le texte de la page sera noir, par héritage */
+  font-family: var(--police);    /* toute la page en Inter, par héritage */
+  line-height: 1.5;              /* espace entre les lignes = 1,5 × la taille du texte : plus lisible */
+  -webkit-font-smoothing: antialiased; /* lettres plus fines et nettes sur Mac */
+}
+
+/* Le halo : on dessine une couche « fantôme » derrière tout le contenu.
+   ::before crée un élément sans l'écrire dans le HTML. */
+body::before {
+  content: "";                   /* obligatoire, sinon ::before n'apparaît pas (ici vide) */
+  position: fixed;               /* collé à l'écran : il ne défile pas avec la page */
+  inset: 0;                      /* = top 0, right 0, bottom 0, left 0 : couvre tout l'écran */
+  z-index: -1;                   /* placé DERRIÈRE le contenu */
+  pointer-events: none;          /* les clics le traversent : il ne bloque aucun bouton */
+  background:
+    /* radial-gradient = un dégradé en cercle :
+       (taille du cercle) at (position), couleur au centre, transparent sur le bord */
+    radial-gradient(42rem 30rem at 8% 0%,    var(--halo-1), transparent 70%),  /* en haut à gauche */
+    radial-gradient(36rem 28rem at 96% 22%,  var(--halo-2), transparent 70%),  /* en haut à droite */
+    radial-gradient(46rem 30rem at 40% 100%, var(--halo-3), transparent 70%);  /* en bas */
+}
+
+/* Les liens : en vert, sans soulignement (comme dans la maquette) */
+a {
+  color: var(--accent);
+  text-decoration: none;         /* enlève le soulignement par défaut */
+}
+
+a:hover {                        /* :hover = quand la souris passe dessus */
+  color: var(--accent-hover);
+}
+
+
+
+
+a {
+      color: var(--accent );
+}
