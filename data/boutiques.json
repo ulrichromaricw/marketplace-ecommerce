@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "id": "b01",
+    "nom": "NumériCam",
+    "description": "Téléphones, ordinateurs et accessoires informatiques, neufs et garantis.",
+    "logo": "assets/images/b01.png",
+    "ville": "Douala",
+    "vendeurId": "u01"
+  },
+  {
+    "id": "b02",
+    "nom": "Sono & Loisirs",
+    "description": "Audio, objets connectés et équipements pour les loisirs.",
+    "logo": "assets/images/b02.png",
+    "ville": "Yaoundé",
+    "vendeurId": "u02"
+  },
+  {
+    "id": "b03",
+    "nom": "Style Wax",
+    "description": "Vêtements, chaussures et articles de sport pour toute la famille.",
+    "logo": "assets/images/b03.png",
+    "ville": "Douala",
+    "vendeurId": "u03"
+  },
+  {
+    "id": "b04",
+    "nom": "Maison Bantou",
+    "description": "Tout pour la cuisine, la décoration et le confort de la maison.",
+    "logo": "assets/images/b04.png",
+    "ville": "Bafoussam",
+    "vendeurId": "u04"
+  },
+  {
+    "id": "b05",
+    "nom": "Karité Belle",
+    "description": "Soins naturels, cosmétiques et appareils de beauté.",
+    "logo": "assets/images/b05.png",
+    "ville": "Garoua",
+    "vendeurId": "u05"
+  }
+]

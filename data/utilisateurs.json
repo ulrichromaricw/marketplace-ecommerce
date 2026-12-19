@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "id": "u01",
+    "nom": "Paul Mbarga",
+    "email": "paul.mbarga@example.com",
+    "motDePasse": "test1234",
+    "role": "vendeur"
+  },
+  {
+    "id": "u02",
+    "nom": "Clarisse Ngo",
+    "email": "clarisse.ngo@example.com",
+    "motDePasse": "test1234",
+    "role": "vendeur"
+  },
+  {
+    "id": "u03",
+    "nom": "Aïcha Bello",
+    "email": "aicha.bello@example.com",
+    "motDePasse": "test1234",
+    "role": "vendeur"
+  },
+  {
+    "id": "u04",
+    "nom": "Jean Fotso",
+    "email": "jean.fotso@example.com",
+    "motDePasse": "test1234",
+    "role": "vendeur"
+  },
+  {
+    "id": "u05",
+    "nom": "Fatimé Oumarou",
+    "email": "fatime.oumarou@example.com",
+    "motDePasse": "test1234",
+    "role": "vendeur"
+  },
+  {
+    "id": "u06",
+    "nom": "Marie Essomba",
+    "email": "marie.essomba@example.com",
+    "motDePasse": "test1234",
+    "role": "client"
+  },
+  {
+    "id": "u07",
+    "nom": "Kevin Tchoua",
+    "email": "kevin.tchoua@example.com",
+    "motDePasse": "test1234",
+    "role": "client"
+  }
+]
