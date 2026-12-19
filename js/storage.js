@@ -1,7 +1,7 @@
 // storage.js — Responsable : Membre 1
 // Toutes les pages lisent et écrivent les données uniquement avec ces fonctions.
 
-const CATEGORIES = ['Mode', 'Électronique', 'Beauté', 'Maison', 'Alimentation'];
+const CATEGORIES = ['Mode', 'Électronique', 'Beauté', 'Maison', 'Sport'];
 
 // Copie les fichiers JSON dans localStorage, seulement au tout premier lancement
 // (et de nouveau tant qu'il n'y a aucun produit, pour récupérer les données ajoutées par le Membre 2)
@@ -33,10 +33,11 @@ function genererId(prefixe) {
 // Raccourcis pour retrouver un élément par son id
 function getProduit(id) { return lire('produits').find(p => p.id === id); }
 function getBoutique(id) { return lire('boutiques').find(b => b.id === id); }
+function getUtilisateur(id) { return lire('utilisateurs').find(u => u.id === id); }
 
-// Prix à payer : le prix promo s'il existe, sinon le prix normal
+// Prix à payer : toujours le champ prix (en promo, l'ancien prix est dans prixAvant)
 function prixActuel(produit) {
-  return produit.prixPromo || produit.prix;
+  return produit.prix;
 }
 
 // Lit un paramètre de l'adresse : produit.html?id=p3 -> lireParametre('id') vaut 'p3'
